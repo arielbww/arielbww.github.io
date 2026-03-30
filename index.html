@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistemas Operacionais — Super Resumo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0d12;
+    --card: #11141c;
+    --card2: #13161f;
+    --border: #1c2030;
+    --a1: #5b8cff;
+    --a2: #ff6b6b;
+    --a3: #4ecdc4;
+    --a4: #ffd93d;
+    --a5: #c084fc;
+    --a6: #fb923c;
+    --text: #dde4f0;
+    --muted: #5a6480;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.75; }
+
+  .hero {
+    padding: 70px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,140,255,0.13) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--a1);
+    margin-bottom: 16px;
+    display: inline-block;
+    border: 1px solid rgba(91,140,255,0.3);
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, #fff 30%, var(--a1) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p { color: var(--muted); font-size: 15px; max-width: 480px; margin: 0 auto; }
+  .toc-grid {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 8px; margin-top: 36px; max-width: 800px; margin-left: auto; margin-right: auto;
+  }
+  .toc-pill {
+    font-family: var(--mono); font-size: 11px; padding: 5px 13px;
+    border-radius: 20px; border: 1px solid var(--border); color: var(--muted);
+    cursor: pointer; transition: all .2s; text-decoration: none;
+  }
+  .toc-pill:hover { border-color: var(--a1); color: var(--a1); background: rgba(91,140,255,0.06); }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  .sec-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px; margin-top: 60px;
+  }
+  .sec-header:first-child { margin-top: 0; }
+  .sec-num {
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    border: 1px solid var(--border); padding: 3px 9px; border-radius: 6px; white-space: nowrap;
+  }
+  .sec-title { font-family: 'Syne', sans-serif; font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 800; letter-spacing: -0.5px; }
+  .sec-line { flex: 1; height: 1px; background: var(--border); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px 28px; margin-bottom: 18px;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .card-title .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .card p { font-size: 14px; margin-bottom: 8px; color: #b0bcd4; }
+  .card ul { font-size: 14px; color: #b0bcd4; padding-left: 0; list-style: none; }
+  .card ul li { padding: 3px 0 3px 22px; position: relative; }
+  .card ul li::before { content: '›'; position: absolute; left: 6px; color: var(--muted); }
+  .card ul li strong { color: var(--text); font-weight: 500; }
+
+  .highlight { border-radius: 12px; padding: 16px 20px; margin: 12px 0; font-size: 13.5px; }
+  .hl-blue   { background: rgba(91,140,255,0.1);  border-left: 3px solid var(--a1); }
+  .hl-red    { background: rgba(255,107,107,0.1); border-left: 3px solid var(--a2); }
+  .hl-teal   { background: rgba(78,205,196,0.1);  border-left: 3px solid var(--a3); }
+  .hl-yellow { background: rgba(255,217,61,0.1);  border-left: 3px solid var(--a4); }
+  .hl-purple { background: rgba(192,132,252,0.1); border-left: 3px solid var(--a5); }
+  .hl-orange { background: rgba(251,146,60,0.1);  border-left: 3px solid var(--a6); }
+  .highlight strong { color: var(--text); font-weight: 500; }
+
+  .analogy-tag {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 4px; background: rgba(255,217,61,0.12); color: var(--a4); margin-right: 8px;
+  }
+
+  .diagram-wrap {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px; margin: 18px 0; overflow-x: auto;
+  }
+  .layers { display: flex; flex-direction: column; gap: 6px; max-width: 500px; margin: 0 auto; }
+  .layer { border-radius: 10px; padding: 12px 20px; text-align: center; font-size: 13px; font-weight: 500; }
+  .layer span { font-size: 11px; opacity: .7; display: block; margin-top: 2px; font-weight: 300; }
+  .layer-user   { background: rgba(92,140,255,0.18); border: 1px solid rgba(91,140,255,0.3); }
+  .layer-app    { background: rgba(78,205,196,0.14); border: 1px solid rgba(78,205,196,0.3); }
+  .layer-mid    { background: rgba(255,217,61,0.16); border: 1px solid rgba(255,217,61,0.4); color: var(--a4); font-weight: 600; }
+  .layer-so     { background: rgba(192,132,252,0.14); border: 1px solid rgba(192,132,252,0.3); }
+  .layer-hw     { background: rgba(251,146,60,0.14); border: 1px solid rgba(251,146,60,0.3); }
+  .layer-arrow  { text-align: center; color: var(--muted); font-size: 18px; line-height: 1; }
+
+  .states-row { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+  .state-box { border-radius: 10px; padding: 10px 16px; font-size: 12px; font-weight: 500; text-align: center; min-width: 90px; }
+  .st-new  { background: rgba(78,205,196,0.15);  border: 1px solid rgba(78,205,196,.4);  color: var(--a3); }
+  .st-ready{ background: rgba(91,140,255,0.15);  border: 1px solid rgba(91,140,255,.4);  color: var(--a1); }
+  .st-run  { background: rgba(255,217,61,0.15);  border: 1px solid rgba(255,217,61,.4);  color: var(--a4); }
+  .st-wait { background: rgba(255,107,107,0.15); border: 1px solid rgba(255,107,107,.4); color: var(--a2); }
+  .st-term { background: rgba(100,116,139,0.15); border: 1px solid rgba(100,116,139,.4); color: var(--muted); }
+  .arrow-lbl { font-size: 11px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .arrow-lbl span { font-size: 14px; }
+
+  .dead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dead-item { border-radius: 10px; padding: 14px 16px; font-size: 13px; }
+  .dead-ok  { background: rgba(78,205,196,0.1);  border: 1px solid rgba(78,205,196,.25); }
+  .dead-bad { background: rgba(255,107,107,0.1); border: 1px solid rgba(255,107,107,.25); color: var(--a2); }
+  .dead-item strong { display: block; margin-bottom: 4px; }
+
+  .mem-blocks { display: flex; gap: 6px; align-items: stretch; height: 80px; border-radius: 10px; overflow: hidden; }
+  .mem-block { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; text-align: center; flex: 1; border-radius: 6px; }
+  .mem-os   { background: rgba(192,132,252,0.25); border: 1px solid rgba(192,132,252,.4); color: var(--a5); }
+  .mem-p1   { background: rgba(91,140,255,0.25);  border: 1px solid rgba(91,140,255,.4);  color: var(--a1); }
+  .mem-p2   { background: rgba(78,205,196,0.25);  border: 1px solid rgba(78,205,196,.4);  color: var(--a3); }
+  .mem-free { background: rgba(30,32,48,0.5);     border: 1px dashed var(--border);       color: var(--muted); }
+  .mem-p3   { background: rgba(255,217,61,0.25);  border: 1px solid rgba(255,217,61,.4);  color: var(--a4); }
+
+  .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .type-card { border-radius: 10px; padding: 14px 16px; border: 1px solid var(--border); background: var(--bg); font-size: 13px; }
+  .type-card .type-name { font-weight: 600; color: var(--text); margin-bottom: 4px; font-size: 13px; }
+  .type-card .type-desc { color: #7a8aa0; font-size: 12.5px; }
+
+  .io-flow { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .io-box { border-radius: 10px; padding: 12px 16px; font-size: 12.5px; font-weight: 500; text-align: center; min-width: 110px; }
+  .io-app { background: rgba(91,140,255,0.15); border: 1px solid rgba(91,140,255,.35); color: var(--a1); }
+  .io-sub { background: rgba(255,217,61,0.15); border: 1px solid rgba(255,217,61,.35); color: var(--a4); }
+  .io-drv { background: rgba(78,205,196,0.15); border: 1px solid rgba(78,205,196,.35); color: var(--a3); }
+  .io-dev { background: rgba(251,146,60,0.15); border: 1px solid rgba(251,146,60,.35); color: var(--a6); }
+  .io-arrow { color: var(--muted); font-size: 18px; }
+
+  .cluster-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .cluster-node { border-radius: 10px; padding: 14px 18px; font-size: 12px; text-align: center; min-width: 100px; }
+  .cn-main { background: rgba(91,140,255,0.18); border: 2px solid rgba(91,140,255,.5); color: var(--a1); font-weight: 600; }
+  .cn-mon  { background: rgba(255,107,107,0.12); border: 1px dashed rgba(255,107,107,.4); color: var(--a2); }
+  .cn-label { font-size: 10px; color: var(--muted); margin-top: 6px; font-style: italic; }
+
+  .swap-row { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .swap-box { border-radius: 10px; padding: 14px 18px; font-size: 12.5px; text-align: center; min-width: 110px; }
+  .sw-ram  { background: rgba(91,140,255,0.15); border: 1px solid rgba(91,140,255,.35); color: var(--a1); }
+  .sw-disk { background: rgba(251,146,60,0.15); border: 1px solid rgba(251,146,60,.35);  color: var(--a6); }
+  .sw-label { font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+  .review-section {
+    background: linear-gradient(135deg, rgba(91,140,255,0.07) 0%, rgba(78,205,196,0.05) 100%);
+    border: 1px solid rgba(91,140,255,0.2);
+    border-radius: 20px; padding: 36px 32px; margin-top: 60px;
+  }
+  .review-section h2 { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+  .review-section > p { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+  .key-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .key-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; font-size: 13px; }
+  .key-item strong { font-family: var(--mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+  .key-item p { color: var(--text); font-size: 13px; }
+
+  .badge {
+    display: inline-flex; align-items: center; font-family: var(--mono); font-size: 10px;
+    letter-spacing: 1px; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px;
+  }
+  .badge-blue   { background: rgba(91,140,255,0.15);  color: var(--a1); border: 1px solid rgba(91,140,255,.3); }
+  .badge-red    { background: rgba(255,107,107,0.12); color: var(--a2); border: 1px solid rgba(255,107,107,.25); }
+  .badge-teal   { background: rgba(78,205,196,0.12);  color: var(--a3); border: 1px solid rgba(78,205,196,.25); }
+  .badge-yellow { background: rgba(255,217,61,0.12);  color: var(--a4); border: 1px solid rgba(255,217,61,.3); }
+  .badge-purple { background: rgba(192,132,252,0.12); color: var(--a5); border: 1px solid rgba(192,132,252,.25); }
+  .badge-orange { background: rgba(251,146,60,0.12);  color: var(--a6); border: 1px solid rgba(251,146,60,.25); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:600px){ .two-col, .dead-grid, .type-grid { grid-template-columns: 1fr; } }
+
+  code { font-family: var(--mono); font-size: 12px; background: rgba(255,255,255,0.07); padding: 1px 6px; border-radius: 4px; color: var(--a3); }
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+  .proc-diagram { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .proc-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">📚 Material de Prova</div>
+  <h1>Sistemas Operacionais<br>Super Resumo</h1>
+  <p>Baseado nas 20 questões — tudo que vai cair na prova, organizado e visual.</p>
+  <div class="toc-grid">
+    <a class="toc-pill" href="#so">O que é SO</a>
+    <a class="toc-pill" href="#estrutura">Estrutura</a>
+    <a class="toc-pill" href="#gerencias">Gerências</a>
+    <a class="toc-pill" href="#processo">Processos</a>
+    <a class="toc-pill" href="#memoria">Memória</a>
+    <a class="toc-pill" href="#deadlock">Deadlock</a>
+    <a class="toc-pill" href="#io">I/O & Drivers</a>
+    <a class="toc-pill" href="#middleware">Middleware</a>
+    <a class="toc-pill" href="#tipos">Tipos de SO</a>
+    <a class="toc-pill" href="#cluster">Cluster</a>
+    <a class="toc-pill" href="#revisao">Revisão Final</a>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 01 O QUE É UM SO -->
+  <div class="sec-header" id="so">
+    <div class="sec-num">01</div>
+    <div class="sec-title">O que é um Sistema Operacional?</div>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-blue">Conceito central — questões 7 e 9</div>
+    <div class="card-title"><div class="dot" style="background:var(--a1)"></div>Definição direta</div>
+    <p>Um SO é um <strong>software de sistema</strong> que age como intermediário entre o <strong>usuário</strong> e o <strong>hardware</strong>. Ele gerencia recursos, arquivos e processos do computador.</p>
+    <div class="highlight hl-blue">
+      <span class="analogy-tag">Analogia</span>
+      <strong>Pense no SO como o gerente de um hotel.</strong> Os hóspedes (programas) chegam com pedidos. O gerente (SO) organiza os quartos (memória), distribui o serviço (CPU) e garante que ninguém atrapalhe o outro.
+    </div>
+    <ul>
+      <li><strong>NÃO</strong> é o hardware (não é CPU nem RAM)</li>
+      <li><strong>NÃO</strong> é software aplicativo (não é Word, Excel, antivírus)</li>
+      <li><strong>NÃO</strong> é só para rede — ele gerencia tudo internamente</li>
+      <li>Exemplos: Windows, Linux, macOS, Android</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="dot" style="background:var(--a3)"></div>Kernel, BIOS e Firmware — não confunda!</div>
+    <div class="two-col">
+      <div>
+        <ul>
+          <li><strong>Kernel:</strong> núcleo do SO, funções de baixo nível (memória, processos, dispositivos)</li>
+          <li><strong>BIOS:</strong> ativa recursos na inicialização da máquina (antes do SO carregar)</li>
+          <li><strong>Firmware:</strong> carregado em hardware específico como impressoras e scanners</li>
+        </ul>
+      </div>
+      <div class="highlight hl-teal" style="margin:0">
+        🎯 <strong>Questão 11:</strong> SO possui kernel responsável por funções de baixo nível. Essa é a alternativa CORRETA.
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 ESTRUTURA -->
+  <div class="sec-header" id="estrutura">
+    <div class="sec-num">02</div>
+    <div class="sec-title">Estrutura do Sistema Computacional</div>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-teal">4 Elementos — questão 5</div>
+    <p>Um sistema computacional é dividido em <strong>quatro camadas</strong>:</p>
+    <div class="diagram-wrap">
+      <div class="layers">
+        <div class="layer layer-user">👤 Usuários <span>Quem usa o sistema</span></div>
+        <div class="layer-arrow">↕</div>
+        <div class="layer layer-app">📱 Programas / Aplicações <span>Word, jogos, navegadores...</span></div>
+        <div class="layer-arrow">↕</div>
+        <div class="layer layer-so">🖥️ Sistema Operacional <span>Gerencia tudo</span></div>
+        <div class="layer-arrow">↕</div>
+        <div class="layer layer-hw">⚙️ Hardware <span>CPU, RAM, disco...</span></div>
+      </div>
+    </div>
+    <div class="highlight hl-teal">
+      ✅ <strong>Resposta correta:</strong> Hardware + Sistema Operacional + Programas + Usuários
+    </div>
+  </div>
+
+  <!-- 03 GERÊNCIAS -->
+  <div class="sec-header" id="gerencias">
+    <div class="sec-num">03</div>
+    <div class="sec-title">As 5 Gerências do SO</div>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="badge badge-blue">Gerência de Processos</div>
+      <ul>
+        <li>Cria e encerra processos</li>
+        <li>Escalonamento (quem usa a CPU agora)</li>
+        <li>Sincronização e comunicação entre processos</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="badge badge-purple">Gerência de Memória</div>
+      <ul>
+        <li>Controla quanta RAM cada processo usa</li>
+        <li>Aloca e libera memória dinamicamente</li>
+        <li>Protege processos uns dos outros</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="badge badge-orange">Gerência de Armazenamento em Massa</div>
+      <ul>
+        <li>Gerencia HDs, SSDs, discos</li>
+        <li>Escalonamento de disco</li>
+        <li>Controle de espaço livre</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="badge badge-red">Gerência de I/O</div>
+      <ul>
+        <li>Esconde peculiaridades dos dispositivos</li>
+        <li>Apresenta modelo abstrato ao programador</li>
+        <li>Comunica-se com qualquer dispositivo</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-teal">Gerência do Sistema de Arquivos — questão 1</div>
+    <div class="card-title"><div class="dot" style="background:var(--a3)"></div>O que ela faz?</div>
+    <ul>
+      <li><strong>Criar e apagar</strong> arquivos</li>
+      <li><strong>Criar e apagar diretórios</strong> para organizar arquivos</li>
+      <li><strong>Dar suporte</strong> à manipulação de arquivos e diretórios</li>
+      <li><strong>Mapear</strong> arquivos para a memória secundária</li>
+      <li><strong>Criar cópias</strong> de arquivos em mídias de armazenamento secundárias</li>
+    </ul>
+    <div class="highlight hl-teal">
+      💡 <strong>Dica de prova:</strong> se a questão falar de criar/apagar arquivos + diretórios + mapear + backup → é Gerência do Sistema de Arquivos.
+    </div>
+  </div>
+
+  <!-- 04 PROCESSOS -->
+  <div class="sec-header" id="processo">
+    <div class="sec-num">04</div>
+    <div class="sec-title">Processos</div>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-blue">Definição — questão 17</div>
+    <div class="card-title"><div class="dot" style="background:var(--a1)"></div>O que é um processo?</div>
+    <p>Um processo é um <strong>programa em execução</strong>, incluindo seu estado atual e todos os recursos alocados para ele.</p>
+    <div class="highlight hl-blue">
+      <span class="analogy-tag">Analogia</span>
+      Receita de bolo = programa (arquivo estático no HD). Você cozinhando com a receita = processo (em execução, com estado, consumindo recursos: fogão, tigela, ingredientes).
+    </div>
+    <p style="margin-top:12px">Cada processo possui:</p>
+    <ul>
+      <li><strong>Espaço de endereçamento:</strong> programa executável + dados do programa + pilha</li>
+      <li><strong>Conjunto de registradores:</strong> contador de programa + ponteiro da pilha</li>
+      <li><strong>Entrada na tabela de processos:</strong> armazena estado e registradores salvos</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="dot" style="background:var(--a4)"></div>Estados de um Processo</div>
+    <div class="diagram-wrap">
+      <div class="proc-diagram">
+        <div class="proc-row">
+          <div class="state-box st-new">🆕 Novo</div>
+          <div class="arrow-lbl"><span>→</span><small>admitido</small></div>
+          <div class="state-box st-ready">⏳ Pronto</div>
+          <div class="arrow-lbl"><span>→</span><small>escalonado</small></div>
+          <div class="state-box st-run">▶ Executando</div>
+        </div>
+        <div class="proc-row" style="margin-top:12px">
+          <div style="flex:1; text-align:right; font-size:11px; color:var(--muted)">espera E/S ↓</div>
+          <div style="width:20px"></div>
+          <div class="state-box st-wait">⏸ Esperando</div>
+          <div style="width:20px"></div>
+          <div style="flex:1; font-size:11px; color:var(--muted)">↓ encerrado</div>
+        </div>
+        <div class="proc-row" style="margin-top:12px">
+          <div style="flex:1; text-align:right; font-size:11px; color:var(--muted)">E/S concluída → Pronto</div>
+          <div style="width:20px"></div>
+          <div style="width:20px"></div>
+          <div style="width:20px"></div>
+          <div class="state-box st-term">✅ Terminado</div>
+        </div>
+      </div>
+    </div>
+    <div class="highlight hl-yellow">
+      💡 <strong>Processo suspenso</strong> = imagem de núcleo (estado salvo em memória/disco) + entrada na tabela de processos (com registradores). — questão 2, item IV ✅
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="dot" style="background:var(--a5)"></div>Cuidado com a questão 2 — item II é FALSO</div>
+    <div class="highlight hl-red">
+      ⚠️ <strong>Item II (FALSO):</strong> "hierarquias de processos e arquivos são árvores, inclusive nos níveis de profundidade que podem ser acessados indistintamente pelo processo pai e filhos."<br><br>
+      → Árvores: ✅ correto. Mas acesso <em>indistinto</em> entre pai e filhos: ❌ errado. Há restrições.
+    </div>
+    <p>Os itens corretos são: I, III e IV → <strong>Resposta: I, III e IV apenas</strong></p>
+  </div>
+
+  <!-- 05 MEMÓRIA -->
+  <div class="sec-header" id="memoria">
+    <div class="sec-num">05</div>
+    <div class="sec-title">Gerenciamento de Memória</div>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-purple">Particionamento Dinâmico — questão 10</div>
+    <div class="card-title"><div class="dot" style="background:var(--a5)"></div>Como funciona?</div>
+    <p>O SO <strong>aloca memória conforme a necessidade dos processos</strong> em tempo real — não divide a memória em blocos fixos antes da execução.</p>
+    <div class="diagram-wrap">
+      <div style="font-size:11px; color:var(--muted); margin-bottom:12px; font-family:var(--mono);">RAM — alocação dinâmica em tempo real</div>
+      <div class="mem-blocks">
+        <div class="mem-block mem-os">SO</div>
+        <div class="mem-block mem-p1" style="flex:2">Processo 1<br><small>recebeu o que precisava</small></div>
+        <div class="mem-block mem-p2" style="flex:1.5">Processo 2</div>
+        <div class="mem-block mem-free" style="flex:1">livre</div>
+        <div class="mem-block mem-p3">Processo 3</div>
+      </div>
+      <div style="font-size:11px; color:var(--muted); margin-top:10px; text-align:center;">Cada processo recebe exatamente o espaço que precisa</div>
+    </div>
+    <div class="highlight hl-purple">
+      <span class="analogy-tag">Jogo</span>
+      <strong>Em jogos:</strong> o SO aloca dinamicamente a memória necessária para o jogo funcionar sem travamentos, garantindo uma experiência fluida. — questão 6
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-orange">Swapping — questão 19</div>
+    <div class="card-title"><div class="dot" style="background:var(--a6)"></div>O que é?</div>
+    <p>Técnica de retirar processos da RAM e salvá-los em disco temporariamente, liberando espaço para outros processos que precisam rodar agora.</p>
+    <div class="diagram-wrap">
+      <div class="swap-row">
+        <div class="swap-box sw-ram">
+          💾 RAM<br>
+          <small>Processo A executando</small>
+          <div class="sw-label">Processo B → vai pro disco</div>
+        </div>
+        <div style="color:var(--a4); font-size:22px; font-weight:bold;">⇄</div>
+        <div class="swap-box sw-disk">
+          🗄️ DISCO<br>
+          <small>Processo B salvo</small>
+          <div class="sw-label">Quando precisar, volta pra RAM</div>
+        </div>
+      </div>
+    </div>
+    <div class="highlight hl-orange">
+      <span class="analogy-tag">Decoreba</span>
+      <strong>Swapping</strong> = troca RAM ↔ disco. <strong>Paginação</strong> = divide em páginas fixas. <strong>Segmentação</strong> = divisão lógica. <strong>Fragmentação</strong> = problema de espaço desperdiçado.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="dot" style="background:var(--a1)"></div>Proteção de Espaços de Endereçamento — questão 14</div>
+    <p>Quando múltiplos programas estão na memória ao mesmo tempo, o <strong>gerenciador e protetor de espaços de endereçamento</strong> impede que um processo interfira no outro.</p>
+    <div class="highlight hl-blue">
+      Cada processo fica "na sua caixa" — não pode acessar a memória de outro processo sem permissão explícita do SO.
+    </div>
+  </div>
+
+  <!-- 06 DEADLOCK -->
+  <div class="sec-header" id="deadlock">
+    <div class="sec-num">06</div>
+    <div class="sec-title">Deadlock</div>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-red">Conceito — questão 3</div>
+    <div class="card-title"><div class="dot" style="background:var(--a2)"></div>O que é Deadlock?</div>
+    <p>Situação em que dois ou mais processos ficam esperando indefinidamente uns pelos outros para liberar recursos — um bloqueio total, sem saída.</p>
+    <div class="highlight hl-red">
+      <span class="analogy-tag">Analogia</span>
+      <strong>Trânsito num cruzamento:</strong> 4 carros chegam ao mesmo tempo, cada um esperando o outro passar primeiro. Ninguém avança. Travamento total = deadlock.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="dot" style="background:var(--a2)"></div>Mecanismos válidos vs o que NÃO resolve</div>
+    <div class="dead-grid">
+      <div class="dead-item dead-ok">
+        ✅ <strong>Terminação de processos</strong><br>
+        <span style="font-size:12px; color:#b0bcd4">O SO encerra processos um a um até o deadlock ser resolvido</span>
+      </div>
+      <div class="dead-item dead-ok">
+        ✅ <strong>Preempção de recursos</strong><br>
+        <span style="font-size:12px; color:#b0bcd4">Recursos são retirados de processos e dados a outros que precisam</span>
+      </div>
+      <div class="dead-item dead-ok">
+        ✅ <strong>Rollback (retrocesso)</strong><br>
+        <span style="font-size:12px; color:#b0bcd4">Processos voltam ao estado anterior ao pedido do recurso</span>
+      </div>
+      <div class="dead-item dead-bad">
+        ❌ <strong>NÃO é mecanismo válido</strong><br>
+        <span style="font-size:12px">"Processo detém recurso e fica esperando outro" → isso <em>CAUSA</em> deadlock!</span>
+      </div>
+    </div>
+    <div class="highlight hl-red" style="margin-top:14px">
+      🎯 <strong>Questão 3 pede o que NÃO é mecanismo.</strong> Resposta: "processo que detém um recurso fica esperando pela liberação de outro recurso" — isso é uma das condições que gera deadlock, não resolve.
+    </div>
+  </div>
+
+  <!-- 07 I/O E DRIVERS -->
+  <div class="sec-header" id="io">
+    <div class="sec-num">07</div>
+    <div class="sec-title">Entrada/Saída (I/O) e Device Drivers</div>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-yellow">Questões 18</div>
+    <div class="card-title"><div class="dot" style="background:var(--a4)"></div>Fluxo de uma operação de I/O</div>
+    <div class="diagram-wrap">
+      <div class="io-flow">
+        <div class="io-box io-app">📱 Aplicação<br><small>faz o pedido</small></div>
+        <div class="io-arrow">→</div>
+        <div class="io-box io-sub">🔧 Subsistema de I/O<br><small>rotinas do SO</small></div>
+        <div class="io-arrow">→</div>
+        <div class="io-box io-drv">⚡ Device Driver<br><small>controla hardware</small></div>
+        <div class="io-arrow">→</div>
+        <div class="io-box io-dev">🖨️ Dispositivo<br><small>impressora, disco...</small></div>
+      </div>
+    </div>
+    <ul style="margin-top:14px">
+      <li><strong>Subsistema de I/O:</strong> conjunto de rotinas que possibilita comunicação com qualquer dispositivo (é o que a questão 18 pede)</li>
+      <li><strong>Device Driver:</strong> software específico que controla UM tipo de dispositivo</li>
+    </ul>
+    <div class="highlight hl-yellow">
+      💡 O SO esconde as peculiaridades dos discos e dispositivos do programador, apresentando um modelo abstrato e simples. — questão 2, item III ✅
+    </div>
+  </div>
+
+  <!-- 08 MIDDLEWARE -->
+  <div class="sec-header" id="middleware">
+    <div class="sec-num">08</div>
+    <div class="sec-title">Middleware — A Camada do Meio</div>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-yellow">Questão 4</div>
+    <div class="diagram-wrap">
+      <div class="layers">
+        <div class="layer layer-user">Camada 1 — Usuário / Aplicação<br><span>Acessa achando que é um único sistema em um único local</span></div>
+        <div class="layer-arrow">↕</div>
+        <div class="layer layer-mid">⭐ Camada 2 — MIDDLEWARE<br><span>Intermediário transparente entre apps e múltiplos SOs</span></div>
+        <div class="layer-arrow">↕</div>
+        <div class="layer layer-so">Camada 3 — Sistemas Operacionais<br><span>Podem ser diferentes plataformas, máquinas físicas diferentes</span></div>
+      </div>
+    </div>
+    <p style="margin-top:14px">O Middleware permite:</p>
+    <ul>
+      <li>Enviar formulários em um navegador da web</li>
+      <li>Apresentar páginas dinâmicas baseadas no perfil do usuário</li>
+      <li>O usuário não percebe que está usando múltiplos SOs diferentes</li>
+    </ul>
+    <div class="highlight hl-yellow">
+      <strong>Não confunda:</strong> Firmware (hardware), Kernel (núcleo do SO), BIOS (boot), Escalonador (gerencia CPU). O software da Camada 2 = <strong>Middleware</strong>.
+    </div>
+  </div>
+
+  <!-- 09 TIPOS DE SO -->
+  <div class="sec-header" id="tipos">
+    <div class="sec-num">09</div>
+    <div class="sec-title">Tipos de Sistemas Operacionais</div>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="type-grid">
+    <div class="type-card">
+      <div class="type-name">🖥️ Computadores Pessoais</div>
+      <div class="type-desc">Windows, macOS — uso geral, interface amigável</div>
+    </div>
+    <div class="type-card">
+      <div class="type-name">⏱️ Tempo Real (RTOS)</div>
+      <div class="type-desc">Resposta garantida em tempo definido. Aviões, fábricas, carros autônomos</div>
+    </div>
+    <div class="type-card" style="border-color:rgba(78,205,196,.4); background:rgba(78,205,196,.05)">
+      <div class="type-name" style="color:var(--a3)">🔌 Sistemas Embarcados ⭐</div>
+      <div class="type-desc" style="color:#9ad5d1"><strong>Restrições de energia e memória. Geralmente realiza APENAS UMA FUNÇÃO.</strong> Micro-ondas, smart TV, Arduino, roteadores</div>
+    </div>
+    <div class="type-card">
+      <div class="type-name">💳 Cartões Inteligentes</div>
+      <div class="type-desc">Recursos extremamente limitados. Ex: cartão de crédito com chip</div>
+    </div>
+    <div class="type-card">
+      <div class="type-name">🌐 Distribuídos</div>
+      <div class="type-desc">Múltiplos computadores que aparecem como um sistema único</div>
+    </div>
+    <div class="type-card">
+      <div class="type-name">🔢 Multiprocessador</div>
+      <div class="type-desc">Múltiplas CPUs no mesmo computador compartilhando memória</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="badge badge-teal">Mono vs Multi — questão 13</div>
+    <div class="two-col">
+      <div>
+        <ul>
+          <li><strong>Monousuário:</strong> só 1 login no sistema</li>
+          <li><strong>Multiusuário:</strong> múltiplos usuários com login</li>
+          <li><strong>Monotarefa:</strong> executa 1 programa por vez</li>
+          <li><strong>Multitarefa:</strong> vários programas simultâneos</li>
+        </ul>
+      </div>
+      <div class="highlight hl-teal" style="margin:0; font-size:13px">
+        🎯 <strong>SO "Doors":</strong> 1 único login = <strong>monousuário</strong>. Milhares de usuários acessam o banco via serviço, mas o SO em si é monousuário. Banco de dados pode ser mono ou multitarefa — questão diz só banco, então <strong>possivelmente monotarefa</strong> em relação ao SO.
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 CLUSTER -->
+  <div class="sec-header" id="cluster">
+    <div class="sec-num">10</div>
+    <div class="sec-title">Cluster Assimétrico</div>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-blue">Questão 16</div>
+    <p>Vários computadores em rede dedicada com fibra ótica, onde <strong>alguns apenas monitoram</strong> os outros e só <strong>entram em ação em caso de falha</strong>.</p>
+    <div class="diagram-wrap">
+      <div style="text-align:center; font-size:11px; color:var(--muted); margin-bottom:16px; font-family:var(--mono);">Multicomputador em Cluster Assimétrico</div>
+      <div class="cluster-row">
+        <div class="cluster-node cn-main">🖥️ Nó A<br><small>Ativo (trabalha)</small></div>
+        <div class="cluster-node cn-main">🖥️ Nó B<br><small>Ativo (trabalha)</small></div>
+        <div class="cluster-node cn-mon">👁️ Nó Monitor<br><small>Só observa</small><br><small style="color:#9a6060">Age só se falhar</small></div>
+      </div>
+      <div class="cn-label" style="text-align:center; margin-top:14px">━━━━━ Rede dedicada com fibra ótica ━━━━━</div>
+    </div>
+    <div class="highlight hl-blue">
+      <strong>Assimétrico</strong> = papéis diferentes (ativo vs monitor). <br>
+      <strong>Simétrico</strong> = todos os nós fazem a mesma tarefa simultaneamente.
+    </div>
+  </div>
+
+  <!-- 11 HISTÓRIA -->
+  <div class="sec-header">
+    <div class="sec-num">11</div>
+    <div class="sec-title">ENIAC & História — questão 8</div>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="highlight hl-orange">
+      <strong>A história é INVERÍDICA.</strong> Na época do ENIAC, não havia separação entre programadores e operadores — os computadores eram <strong>projetados, programados e operados pelos mesmos profissionais da mesma equipe.</strong> Portanto, o conflito descrito não poderia ter acontecido.
+    </div>
+  </div>
+
+  <!-- 12 LINUX -->
+  <div class="sec-header">
+    <div class="sec-num">12</div>
+    <div class="sec-title">Linux & Inclusão Digital — questões 15 e 20</div>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-teal">Questões sociais</div>
+    <ul>
+      <li>SO livre como <strong>Linux</strong> → amplia acesso → promove inclusão digital → mais oportunidades de aprendizado</li>
+      <li>Compreender o SO permite desenvolver <strong>aplicativos mais eficientes e adaptados</strong> às necessidades do usuário</li>
+      <li>Desenvolvedores que entendem SO criam apps melhores — especialmente para inclusão digital</li>
+    </ul>
+    <div class="highlight hl-teal">
+      A compreensão do SO não reduz necessidade de internet, não é irrelevante — ela é <strong>fundamental para o desenvolvimento de bons aplicativos</strong>.
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- REVISÃO FINAL -->
+  <div class="review-section" id="revisao">
+    <div style="font-family:var(--mono); font-size:11px; color:var(--a1); letter-spacing:2px; margin-bottom:10px">⚡ REVISÃO RÁPIDA</div>
+    <h2>Pontos-chave antes da prova</h2>
+    <p>Leia isso 5 minutos antes de entrar na sala. Cada card = uma resposta que pode cair.</p>
+
+    <div class="key-grid">
+      <div class="key-item">
+        <strong>SO — Definição</strong>
+        <p>Software de sistema. Intermediário entre usuário e hardware. Gerencia recursos, arquivos e processos.</p>
+      </div>
+      <div class="key-item">
+        <strong>4 elementos do computador</strong>
+        <p>Hardware + Sistema Operacional + Programas + Usuários</p>
+      </div>
+      <div class="key-item">
+        <strong>Kernel</strong>
+        <p>Núcleo do SO. Funções de baixo nível: memória, processos, arquivos, dispositivos e periféricos.</p>
+      </div>
+      <div class="key-item">
+        <strong>Gerência de Arquivos</strong>
+        <p>Criar/apagar arquivos e diretórios, suporte à manipulação, mapear memória secundária, criar cópias (backup).</p>
+      </div>
+      <div class="key-item">
+        <strong>Processo = programa em execução</strong>
+        <p>Possui espaço de endereçamento (programa + dados + pilha) e registradores (contador de programa, ponteiro de pilha).</p>
+      </div>
+      <div class="key-item">
+        <strong>Processo suspenso</strong>
+        <p>= imagem de núcleo + entrada na tabela de processos (com registradores salvos).</p>
+      </div>
+      <div class="key-item">
+        <strong>Deadlock — o que NÃO resolve</strong>
+        <p>"Processo que detém recurso fica esperando outro" → isso CAUSA deadlock, não elimina!</p>
+      </div>
+      <div class="key-item">
+        <strong>Middleware</strong>
+        <p>Camada 2. Fica entre apps e os SOs. Permite usar múltiplos SOs sem o usuário perceber.</p>
+      </div>
+      <div class="key-item">
+        <strong>Particionamento Dinâmico</strong>
+        <p>SO aloca memória conforme a necessidade real dos processos em tempo real.</p>
+      </div>
+      <div class="key-item">
+        <strong>Swapping</strong>
+        <p>Retira processos da RAM → salva no disco. Outro processo ocupa o lugar. Quando precisar, volta.</p>
+      </div>
+      <div class="key-item">
+        <strong>Sistemas Embarcados</strong>
+        <p>Restrições de energia e memória. Geralmente faz apenas UMA função. Ex: micro-ondas, TV, GPS.</p>
+      </div>
+      <div class="key-item">
+        <strong>Subsistema de I/O vs Driver</strong>
+        <p>Subsistema I/O = conjunto de rotinas do SO. Driver = software específico de um dispositivo.</p>
+      </div>
+      <div class="key-item">
+        <strong>Cluster Assimétrico</strong>
+        <p>Alguns nós só monitoram e entram em ação apenas em caso de falha. Rede com fibra ótica.</p>
+      </div>
+      <div class="key-item">
+        <strong>Proteção de endereçamento</strong>
+        <p>Impede processos de interferirem uns nos outros na memória principal.</p>
+      </div>
+      <div class="key-item">
+        <strong>Monousuário vs Multiusuário</strong>
+        <p>Mono = 1 login. Multi = vários logins. Não confunda com mono/multitarefa (quantidade de programas).</p>
+      </div>
+      <div class="key-item">
+        <strong>ENIAC</strong>
+        <p>História da briga é FALSA: na época não havia separação entre programadores e operadores.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
